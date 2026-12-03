@@ -20,8 +20,19 @@ using Test
             nufft1d1(xj, cj, iflag, 1e-100, ms)
         catch e; e; end
     @test err isa FINUFFT.FINUFFTError
-    @test err.errno==FINUFFT.ERR_EPS_TOO_SMALL
-    
+    @test err.errno==FINUFFT.ERR_TOL_TOO_SMALL
+    @test size(nufft1d1(xj, cj, iflag, 1e-100, ms;
+                         allow_tol_too_small=1, showwarn=0)) == (ms, 1)
+
+    # PSWF setup failure is reported as a FINUFFT error.
+    err = try
+        FINUFFT.check_ret(FINUFFT.ERR_PSWF_SETUP)
+    catch e
+        e
+    end
+    @test err isa FINUFFT.FINUFFTError
+    @test err.errno == FINUFFT.ERR_PSWF_SETUP
+
     # Allocate too much
     opts = finufft_default_opts()
     upsampfac = maxintfloat(typeof(opts.upsampfac))   # hack to alloc a lot

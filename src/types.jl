@@ -32,7 +32,7 @@ iscontiguous(A::DenseArray) = true
         spread_nthr_atomic :: Cint
         spread_max_sp_size :: Cint
         spread_kerformula  :: Cint
-        allow_eps_too_small:: Cint
+        allow_tol_too_small:: Cint
         fftw_lock_fun      :: Ptr{Cvoid}
         fftw_unlock_fun    :: Ptr{Cvoid}
         fftw_lock_data     :: Ptr{Cvoid}
@@ -96,8 +96,8 @@ if >0, overrides spreader (dir=1) max subproblem size
 kernel function formula: 0 default, [>0 devs/debug only]
 Non-zero values are unsupported and behavior can change
 
-    allow_eps_too_small :: Cint
-CPU only: 0 hard error if tol<eps_mach, 1 clamp and proceed
+    allow_tol_too_small :: Cint
+CPU only: 0 raises an error if the requested tolerance is predicted to be unachievable, 1 clamps the tolerance and proceeds
 
     fftw_lock_fun      :: Ptr{Cvoid}
 Function ptr that locks the FFTW planner \\
@@ -128,7 +128,7 @@ mutable struct nufft_opts{T}
     spread_nthr_atomic :: Cint
     spread_max_sp_size :: Cint
     spread_kerformula  :: Cint
-    allow_eps_too_small:: Cint
+    allow_tol_too_small:: Cint
     fftw_lock_fun      :: Ptr{Cvoid}
     fftw_unlock_fun    :: Ptr{Cvoid}
     fftw_lock_data     :: Ptr{Cvoid}

@@ -27,7 +27,7 @@ const ERR_LOCK_FUNS_INVALID           = 22
 const ERR_NTHREADS_NOTVALID           = 23
 const ERR_KERFORMULA_NOTVALID         = 24
 const ERR_UNKNOWN_EXCEPTION           = 25
-const ERR_EPS_TOO_SMALL       = 26
+const ERR_TOL_TOO_SMALL       = 26
 const ERR_PSWF_SETUP          = 27
 
 struct FINUFFTError <: Exception
@@ -96,10 +96,10 @@ function check_ret(ret)
         msg = "spread kernel formula type invalid"
     elseif ret==ERR_UNKNOWN_EXCEPTION
         msg = "unknown exception caught"
-    elseif ret==ERR_EPS_TOO_SMALL
-        msg = "requested tolerance epsilon too small to achieve (hard error; tolerance must be >= machine epsilon)"
+    elseif ret==ERR_TOL_TOO_SMALL
+        msg = "requested tolerance is predicted to be unachievable for this transform in the working precision"
     elseif ret==ERR_PSWF_SETUP
-        msg == "iteration inside the setup code for the PSWF function evaluator failed to converge"
+        msg = "iteration inside the setup code for the PSWF function evaluator failed to converge"
     else
         msg = "error of type unknown to Julia interface! Check FINUFFT documentation"
     end
