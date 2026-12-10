@@ -4,4 +4,4 @@ CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
 
 [compat]
 Documenter = "1"
-CUDA = "5"
+CUDA = "6.6"

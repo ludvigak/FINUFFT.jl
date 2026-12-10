@@ -224,33 +224,39 @@ function FINUFFT.cufinufft_setpts!(plan::cufinufft_plan{T},
     plan._t_d = vec(t_d)
     plan._u_d = vec(u_d)
 
+    # Empty coordinates have no element for CUDA to reference,
+    # so pass device null pointer
+    coordinate_arg(array) = isempty(array) ? CuPtr{T}(0) : array
+    x_arg, y_arg, z_arg = map(coordinate_arg, (x_d, y_d, z_d))
+    s_arg, t_arg, u_arg = map(coordinate_arg, (s_d, t_d, u_d))
+
     if T==Float64
         ret = ccall( (:cufinufft_setpts, libcufinufft),
                      Cint,
                      (cufinufft_plan_c,
                       Int64,
-                      CuRef{Cdouble},
-                      CuRef{Cdouble},
-                      CuRef{Cdouble},
-                      Int64,
-                      CuRef{Cdouble},
-                      CuRef{Cdouble},
-                      CuRef{Cdouble}),
-                     plan.plan_ptr, M, x_d, y_d, z_d, N, s_d, t_d, u_d
+                      CuPtr{Cdouble},
+                      CuPtr{Cdouble},
+                      CuPtr{Cdouble},
+                      Cint,
+                      CuPtr{Cdouble},
+                      CuPtr{Cdouble},
+                      CuPtr{Cdouble}),
+                     plan.plan_ptr, M, x_arg, y_arg, z_arg, N, s_arg, t_arg, u_arg
                      )
     else
         ret = ccall( (:cufinufftf_setpts, libcufinufft),
                      Cint,
                      (cufinufft_plan_c,
                       Int64,
-                      CuRef{Cfloat},
-                      CuRef{Cfloat},
-                      CuRef{Cfloat},
-                      Int64,
-                      CuRef{Cfloat},
-                      CuRef{Cfloat},
-                      CuRef{Cfloat}),
-                     plan.plan_ptr, M, x_d, y_d, z_d, N, s_d, t_d, u_d
+                      CuPtr{Cfloat},
+                      CuPtr{Cfloat},
+                      CuPtr{Cfloat},
+                      Cint,
+                      CuPtr{Cfloat},
+                      CuPtr{Cfloat},
+                      CuPtr{Cfloat}),
+                     plan.plan_ptr, M, x_arg, y_arg, z_arg, N, s_arg, t_arg, u_arg
                      )
     end
 

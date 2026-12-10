@@ -21,3 +21,13 @@ Order = [:type]
 Modules = [FINUFFT]
 Order = [:function]
 ```
+
+# CUDA Functions
+
+Load CUDA.jl alongside FINUFFT.jl to use these methods.
+
+```@autodocs
+Modules = [CUFINUFFTExt]
+Order = [:function]
+Filter = f -> parentmodule(f) === FINUFFT
+```
